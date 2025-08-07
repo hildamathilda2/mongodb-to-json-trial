@@ -1,8 +1,10 @@
 package com.example.mongodb_to_json_trial.controller;
 
-import com.example.mongodb_to_json_trial.model.ProductsModel;
-import com.example.mongodb_to_json_trial.repository.ProductsRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.mongodb_to_json_trial.dto.ProductsRequestDTO;
+import com.example.mongodb_to_json_trial.dto.ProductsResponseDTO;
+import com.example.mongodb_to_json_trial.service.ProductsService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,16 +12,28 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/products")
 public class ProductsController {
-    @Autowired
-    private ProductsRepository repo;
+    private final ProductsService productsService;
 
-    @PostMapping()
-    public ProductsModel create(@RequestBody ProductsModel p) {
-        return repo.save(p);
+    public ProductsController(ProductsService productsService) {
+        this.productsService = productsService;
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductsResponseDTO> createProduct(@RequestBody ProductsRequestDTO dto) {
+        ProductsResponseDTO response = productsService.createProduct(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductsResponseDTO> getProductById(@PathVariable String id) {
+        ProductsResponseDTO response = productsService.getProductById(id);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("")
-    public List<ProductsModel> getAll() {
-        return repo.findAll();
+    public ResponseEntity<List<ProductsResponseDTO>> getAllProducts() {
+        List<ProductsResponseDTO> products = productsService.getAllProducts();
+        return ResponseEntity.ok(products);
     }
+
 }

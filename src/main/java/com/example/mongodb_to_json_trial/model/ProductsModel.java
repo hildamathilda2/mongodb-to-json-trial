@@ -1,45 +1,37 @@
 package com.example.mongodb_to_json_trial.model;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.math.BigDecimal;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Document(collection = "products")
 public class ProductsModel {
     @Id
     private String id;
+
+    @Field("name")
+    @NotNull
     private String name;
-    private Double price;
-    private String category;
 
-    public String getId() {
-        return id;
-    }
+    @Field("price")
+    @NotNull
+    @DecimalMin("0.00")
+    private BigDecimal price;
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    @Field("categoryId")
+    private String categoryId;
 
-    public String getName() {
-        return name;
-    }
+    private CategoryModel category;
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
-    public Double getPrice() {
-        return price;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
 }
